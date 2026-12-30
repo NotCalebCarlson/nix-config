@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$REPO_DIR"
 
 HOST_NAME="$(hostname)"
 USER_NAME="${SUDO_USER:-$(id -un)}"
@@ -17,11 +18,11 @@ Usage: ./bootstrap.sh [options]
 Register this machine under hosts/<hostname>/ and apply the NixOS flake.
 
 Options:
-  --host NAME          Override hostname (default: current hostname)
-  --user NAME          Override primary username (default: current user)
-  --description TEXT   Override user display name (default: from /etc/passwd)
-  --state-version VER  Override system.stateVersion (default: from /etc/os-release)
-  --force              Overwrite existing hosts/<hostname>/default.nix
+  --host NAME          Unique hostname for this PC (default: current hostname)
+  --user NAME          Primary username (default: current user)
+  --description TEXT   User display name (default: from /etc/passwd)
+  --state-version VER  system.stateVersion (default: from /etc/os-release)
+  --force              Overwrite an existing hosts/<hostname>/ directory
   --no-switch          Generate files and stage in git without running nixos-rebuild
   -h, --help           Show this help message
 EOF
@@ -50,15 +51,34 @@ if [[ -z "$STATE_VERSION" ]]; then
 fi
 
 HOST_DIR="hosts/${HOST_NAME}"
+if [[ -e "$HOST_DIR" && "$FORCE" -ne 1 ]]; then
+  echo "Warning: '${HOST_DIR}' already exists in this repository (another PC may already use '${HOST_NAME}')."
+  if [[ -t 0 ]]; then
+    read -r -p "Enter a unique hostname for this PC (e.g. ${USER_NAME}-laptop): " NEW_HOST
+    if [[ -z "$NEW_HOST" ]]; then
+      echo "Error: hostname cannot be empty." >&2
+      exit 1
+    fi
+    HOST_NAME="$NEW_HOST"
+    HOST_DIR="hosts/${HOST_NAME}"
+    if [[ -e "$HOST_DIR" ]]; then
+      echo "Error: '${HOST_DIR}' also already exists (pass --force to overwrite)." >&2
+      exit 1
+    fi
+  else
+    echo "Error: pass --host <unique-name> (or --force to overwrite '${HOST_DIR}')." >&2
+    exit 1
+  fi
+fi
+
 mkdir -p "$HOST_DIR"
 
 echo "Generating ${HOST_DIR}/hardware-configuration.nix..."
 nixos-generate-config --show-hardware-config > "${HOST_DIR}/hardware-configuration.nix"
 
-if [[ ! -f "${HOST_DIR}/default.nix" || "$FORCE" -eq 1 ]]; then
-  echo "Writing ${HOST_DIR}/default.nix (user=${USER_NAME}, host=${HOST_NAME}, stateVersion=${STATE_VERSION})..."
-  cat > "${HOST_DIR}/default.nix" <<EOF
-{ ... }:
+echo "Writing ${HOST_DIR}/default.nix (user=${USER_NAME}, host=${HOST_NAME}, stateVersion=${STATE_VERSION})..."
+cat > "${HOST_DIR}/default.nix" <<EOF
+{ lib, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -78,22 +98,23 @@ if [[ ! -f "${HOST_DIR}/default.nix" || "$FORCE" -eq 1 ]]; then
   # boot.loader.efi.canTouchEfiVariables = lib.mkForce true;
 }
 EOF
-else
-  echo "${HOST_DIR}/default.nix already exists (use --force to overwrite)."
+
+if [[ -n "${SUDO_USER:-}" ]]; then
+  chown -R "${SUDO_USER}:$(id -gn "$SUDO_USER")" "$HOST_DIR"
 fi
 
-if command -v git >/dev/null 2>&1 && git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  git add "$HOST_DIR"
+if command -v git >/dev/null 2>&1 && git -c safe.directory="$REPO_DIR" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  git -c safe.directory="$REPO_DIR" add "$HOST_DIR"
 fi
 
 if [[ "$RUN_SWITCH" -eq 1 ]]; then
   echo "Rebuilding and activating NixOS configuration for ${HOST_NAME}..."
   sudo nixos-rebuild switch \
-    --extra-experimental-features "nix-command flakes" \
+    --option extra-experimental-features "nix-command flakes" \
     --flake ".#${HOST_NAME}" \
     --install-bootloader
 fi
 
 echo ""
-echo "Done! Don't forget to commit and push ${HOST_DIR} so system.autoUpgrade can pull it:"
+echo "Done! Commit and push ${HOST_DIR} so system.autoUpgrade can pull it:"
 echo "  git add ${HOST_DIR} && git commit -m \"Add host ${HOST_NAME}\" && git push"
