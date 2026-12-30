@@ -1,9 +1,6 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 {
-  networking = {
-    hostName = "nixos";
-    networkmanager.enable = true;
-  };
+  networking.networkmanager.enable = true;
 
   powerManagement.resumeCommands = ''
     ${pkgs.systemd}/bin/systemctl restart NetworkManager

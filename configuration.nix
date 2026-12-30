@@ -1,9 +1,9 @@
-{ config, pkgs, ... }:
+{ ... }:
 {
   imports = [
-    ./hardware-configuration.nix
     ./packages.nix
     ./system-config/audio.nix
+    ./system-config/auto-upgrade.nix
     ./system-config/bluetooth.nix
     ./system-config/boot.nix
     ./system-config/network.nix
@@ -15,9 +15,4 @@
   ];
 
   nixpkgs.config.allowUnfree = true;
-
-  # This does not affect the version of NixOS installed;
-  # it is used for backwards compatibility purposes.
-  # DO NOT CHANGE THIS.
-  system.stateVersion = "26.05";
 }

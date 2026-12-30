@@ -80,7 +80,7 @@ let
   };
 in
 {
-  users.users."nix".packages = with pkgs; [
+  users.users.${config.mySystem.username}.packages = with pkgs; [
     # Games
     mindustry
     prismlauncher
@@ -135,7 +135,7 @@ in
     "/lib/pkgconfig"
   ];
   environment.sessionVariables.PKG_CONFIG_PATH =
-    "/etc/profiles/per-user/nix/lib/pkgconfig:/run/current-system/sw/lib/pkgconfig";
+    "/etc/profiles/per-user/${config.mySystem.username}/lib/pkgconfig:/run/current-system/sw/lib/pkgconfig";
 
   # Dynamic linker support for unpatched binaries
   programs.nix-ld = {

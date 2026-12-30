@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   virtualisation = {
     libvirtd = {
@@ -11,6 +11,9 @@
     };
     spiceUSBRedirection.enable = true;
   };
+
+  # virtchd pulls in cloud-hypervisor (marked insecure in nixos-26.05); not needed for QEMU/KVM
+  systemd.services.virtchd.path = lib.mkForce [ ];
 
   programs.virt-manager.enable = true;
 }
