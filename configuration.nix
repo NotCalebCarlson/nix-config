@@ -15,4 +15,7 @@
   ];
 
   nixpkgs.config.allowUnfree = true;
+
+  # Allow root (e.g. sudo nixos-rebuild switch) to evaluate /etc/nixos when owned by a user
+  programs.git.config.safe.directory = "/etc/nixos";
 }

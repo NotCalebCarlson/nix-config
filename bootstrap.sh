@@ -109,10 +109,16 @@ fi
 
 if [[ "$RUN_SWITCH" -eq 1 ]]; then
   echo "Rebuilding and activating NixOS configuration for ${HOST_NAME}..."
-  sudo nixos-rebuild switch \
-    --option extra-experimental-features "nix-command flakes" \
-    --flake ".#${HOST_NAME}" \
+  REBUILD_ARGS=(
+    switch
+    --option extra-experimental-features "nix-command flakes"
+    --flake "path:${REPO_DIR}#${HOST_NAME}"
     --install-bootloader
+  )
+  if [[ "$EUID" -ne 0 ]]; then
+    REBUILD_ARGS+=(--sudo)
+  fi
+  nixos-rebuild "${REBUILD_ARGS[@]}"
 fi
 
 echo ""
