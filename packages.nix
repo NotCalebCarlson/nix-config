@@ -42,6 +42,20 @@ let
     ]
   );
 
+  nixstat = pkgs.rustPlatform.buildRustPackage {
+    pname = "nixstat";
+    version = "0.2.0";
+    src = pkgs.lib.fileset.toSource {
+      root = ./nixstat;
+      fileset = pkgs.lib.fileset.unions [
+        ./nixstat/Cargo.toml
+        ./nixstat/Cargo.lock
+        ./nixstat/src
+      ];
+    };
+    cargoLock.lockFile = ./nixstat/Cargo.lock;
+  };
+
   vscodeConfigured = pkgs.vscode-with-extensions.override {
     vscode = pkgs.vscode.overrideAttrs (old: {
       postPatch = builtins.replaceStrings
@@ -90,6 +104,7 @@ in
     firefox
     grub2
     libreoffice-qt
+    nixstat
     vlc
     zoom-us
     discord
