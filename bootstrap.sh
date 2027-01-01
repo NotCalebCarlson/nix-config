@@ -41,6 +41,17 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+if [[ "$USER_NAME" == "root" || -z "$USER_NAME" ]]; then
+  if [[ -t 0 ]]; then
+    read -r -p "Primary normal username to create (cannot be root): " USER_NAME
+  fi
+fi
+
+if [[ -z "$USER_NAME" || "$USER_NAME" == "root" ]]; then
+  echo "Error: primary username must be a normal user, not '${USER_NAME}' (pass --user <name>)." >&2
+  exit 1
+fi
+
 if [[ -z "$USER_DESC" ]]; then
   USER_DESC="$(getent passwd "$USER_NAME" | cut -d: -f5 | cut -d, -f1 || true)"
 fi
@@ -68,6 +79,25 @@ if [[ -e "$HOST_DIR" && "$FORCE" -ne 1 ]]; then
   else
     echo "Error: pass --host <unique-name> (or --force to overwrite '${HOST_DIR}')." >&2
     exit 1
+  fi
+fi
+
+if [[ -t 0 ]]; then
+  echo ""
+  echo "About to configure:"
+  echo "  Host directory : ${HOST_DIR}/"
+  echo "  Hostname       : ${HOST_NAME}"
+  echo "  Username       : ${USER_NAME}"
+  echo "  Description    : ${USER_DESC:-<empty>}"
+  echo "  State version  : ${STATE_VERSION}"
+  echo "  Run switch?    : $([[ "$RUN_SWITCH" -eq 1 ]] && echo yes || echo no)"
+  if [[ "$HOST_NAME" == "nixos" ]]; then
+    echo "  WARNING        : 'nixos' is the default hostname and may collide with another PC!"
+  fi
+  read -r -p "Proceed? [y/N]: " CONFIRM
+  if [[ ! "$CONFIRM" =~ ^[Yy]$ ]]; then
+    echo "Aborted."
+    exit 0
   fi
 fi
 
