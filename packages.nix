@@ -141,6 +141,7 @@ in
     arduino-ide
     ghidra
     neovim
+    yazi
     vscodeConfigured
   ];
 

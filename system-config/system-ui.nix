@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
+let
+  waybarPowerMenu = pkgs.writeShellScriptBin "waybar-power-menu" (
+    builtins.readFile ../dotfiles/waybar/power-menu.sh
+  );
+in
 {
   services.xserver = {
     enable = true;
@@ -8,22 +13,47 @@
     };
   };
 
-  # Login manager (Wayland-enabled, pairs cleanly with Hyprland + KDE apps)
-  services.displayManager.sddm = {
+  # Lightweight greetd display manager with graphical ReGreet (GTK on cage)
+  services.greetd.enable = true;
+  programs.regreet = {
     enable = true;
-    wayland.enable = true;
+    extraCss = ../dotfiles/regreet/style.css;
+    iconTheme = {
+      package = pkgs.kdePackages.breeze-icons;
+      name = "breeze-dark";
+    };
+    cursorTheme = {
+      package = pkgs.kdePackages.breeze;
+      name = "breeze_cursors";
+    };
+    settings = {
+      GTK = {
+        application_prefer_dark_theme = true;
+      };
+    };
   };
 
-  # Hyprland compositor + XWayland + xdg-desktop-portal-hyprland
+  # Hyprland compositor + XWayland + UWSM (matches SDDM's default hyprland-uwsm session)
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
+    withUWSM = true;
   };
 
-  # Ensure GTK file pickers and dialogs work smoothly alongside Hyprland's portal
+  # Use Hyprland portal for screencasting, KDE for file pickers, GTK as fallback
   xdg.portal = {
     enable = true;
-    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    extraPortals = [
+      pkgs.xdg-desktop-portal-gtk
+      pkgs.kdePackages.xdg-desktop-portal-kde
+    ];
+    config.hyprland = {
+      default = [
+        "hyprland"
+        "gtk"
+      ];
+      "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
+    };
   };
 
   # Use KDE's Qt platform integration & theming (without enabling full Plasma)
@@ -34,9 +64,10 @@
 
   security.polkit.enable = true;
 
-  # Wayland / Electron apps run natively on Wayland
+  # Wayland / Electron apps run natively on Wayland and use XDG portals for file dialogs
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
+    GTK_USE_PORTAL = "1";
     XCURSOR_THEME = "breeze_cursors";
     XCURSOR_SIZE = "24";
   };
@@ -65,7 +96,7 @@
     hypridle
     hyprpaper
 
-    # Wayland utilities (screenshots, clipboard, audio, brightness, network)
+    # Wayland utilities (screenshots, clipboard, audio, brightness, network, dialogs)
     grim
     slurp
     wl-clipboard
@@ -73,6 +104,8 @@
     playerctl
     networkmanagerapplet
     pavucontrol
+    yad
+    waybarPowerMenu
 
     # KDE applications & thumbnailers
     kdePackages.dolphin
@@ -95,5 +128,37 @@
     adwaita-icon-theme
     noto-fonts
     hack-font
+  ];
+
+  # Shared Waybar, Fuzzel, Hyprland & XDG menu configs deployed system-wide under /etc/xdg/
+  # and symlinked into the user's ~/.config/ so /etc/nixos/dotfiles/ is the single source of truth.
+  environment.etc = {
+    "xdg/waybar/config.jsonc".source = ../dotfiles/waybar/config.jsonc;
+    "xdg/waybar/style.css".source = ../dotfiles/waybar/style.css;
+    "xdg/fuzzel/fuzzel.ini".source = ../dotfiles/fuzzel/fuzzel.ini;
+    "xdg/hypr/hyprland.lua".source = ../dotfiles/hypr/hyprland.lua;
+    "xdg/hypr/hypridle.conf".source = ../dotfiles/hypr/hypridle.conf;
+    "xdg/hypr/hyprlock.conf".source = ../dotfiles/hypr/hyprlock.conf;
+    "xdg/menus/applications.menu".source = ../dotfiles/menus/applications.menu;
+  };
+
+  systemd.user.tmpfiles.users.${config.mySystem.username}.rules = [
+    "d %h/.config/hypr 0755 - - -"
+    "L+ %h/.config/hypr/hyprland.lua - - - - /etc/xdg/hypr/hyprland.lua"
+    "L+ %h/.config/hypr/hypridle.conf - - - - /etc/xdg/hypr/hypridle.conf"
+    "L+ %h/.config/hypr/hyprlock.conf - - - - /etc/xdg/hypr/hyprlock.conf"
+    "d %h/.config/waybar 0755 - - -"
+    "L+ %h/.config/waybar/config.jsonc - - - - /etc/xdg/waybar/config.jsonc"
+    "L+ %h/.config/waybar/style.css - - - - /etc/xdg/waybar/style.css"
+    "d %h/.config/fuzzel 0755 - - -"
+    "L+ %h/.config/fuzzel/fuzzel.ini - - - - /etc/xdg/fuzzel/fuzzel.ini"
+    "d %h/.config/menus 0755 - - -"
+    "L+ %h/.config/menus/applications.menu - - - - /etc/xdg/menus/applications.menu"
+  ];
+
+  # Icon fonts for waybar glyphs (battery, wifi, memory, etc.)
+  fonts.packages = with pkgs; [
+    font-awesome
+    nerd-fonts.symbols-only
   ];
 }
