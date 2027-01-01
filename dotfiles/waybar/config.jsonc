@@ -1,0 +1,101 @@
+{
+    "layer": "top",
+    "position": "top",
+    "spacing": 0,
+    "margin-top": 6,
+    "margin-left": 8,
+    "margin-right": 8,
+    "modules-left": [
+        "custom/power",
+        "clock#date",
+        "clock#time",
+        "hyprland/workspaces"
+    ],
+    "modules-center": [
+        "hyprland/window"
+    ],
+    "modules-right": [
+        "bluetooth",
+        "network",
+        "battery",
+        "memory",
+        "cpu"
+    ],
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        "sort-by-number": true
+    },
+    "hyprland/window": {
+        "max-length": 48,
+        "separate-outputs": true
+    },
+    "clock#date": {
+        "format": "{:%a, %b %d}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "format": {
+                "today": "<span color='#33ccff'><b><u>{}</u></b></span>"
+            }
+        }
+    },
+    "clock#time": {
+        "format": "{:%I:%M %p}",
+        "tooltip-format": "{:%Y-%m-%d  %H:%M:%S}"
+    },
+    "bluetooth": {
+        "format": "",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲",
+        "format-connected": " {num_connections}",
+        "format-connected-battery": " {device_alias} ({device_battery_percentage}%)",
+        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_battery_percentage}%",
+        "tooltip-format-disabled": "Bluetooth disabled",
+        "on-click": "blueman-manager",
+        "on-click-right": "rfkill toggle bluetooth"
+    },
+    "network": {
+        "format": "{ifname}",
+        "format-wifi": "  {essid} ({signalStrength}%)",
+        "format-ethernet": "  {ifname}",
+        "format-disconnected": "󰤮  Offline",
+        "tooltip-format": "{ifname} via {gwaddr}",
+        "tooltip-format-wifi": "  {essid} ({signalStrength}%)\nIP: {ipaddr}/{cidr}\nFreq: {frequency} MHz",
+        "tooltip-format-ethernet": "  {ifname}\nIP: {ipaddr}/{cidr}",
+        "tooltip-format-disconnected": "Disconnected",
+        "on-click": "nm-connection-editor",
+        "max-length": 36
+    },
+    "battery": {
+        "interval": 10,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}  {capacity}%",
+        "format-charging": "  {capacity}%",
+        "format-plugged": "  {capacity}%",
+        "format-full": "  100%",
+        "format-icons": ["", "", "", "", ""],
+        "tooltip-format": "{timeTo} ({power:.1f}W)"
+    },
+    "memory": {
+        "interval": 5,
+        "format": "  {}%",
+        "tooltip-format": "RAM: {used:0.1f} / {total:0.1f} GiB\nSwap: {swapUsed:0.1f} / {swapTotal:0.1f} GiB"
+    },
+    "cpu": {
+        "interval": 3,
+        "format": "  {usage}%",
+        "tooltip-format": "CPU usage: {usage}%\nLoad avg: {load}"
+    },
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": false,
+        "on-click": "waybar-power-menu"
+    }
+}

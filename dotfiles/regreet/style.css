@@ -1,0 +1,146 @@
+/* Ocean-blue glass theme matching Waybar & Fuzzel */
+
+window {
+    background-image: linear-gradient(135deg, #061321 0%, #0b243d 55%, #003c64 100%);
+    background-color: #0b243d;
+    color: #ffffff;
+}
+
+/* Main login card and clock container */
+frame.background {
+    background-color: rgba(0, 60, 100, 0.72);
+    border: 1px solid rgba(51, 204, 255, 0.45);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+}
+
+frame.background.top {
+    border-color: rgba(255, 255, 255, 0.22);
+    padding: 8px 18px;
+}
+
+/* Typography */
+label {
+    color: #ffffff;
+}
+
+label.dim-label {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* Text inputs (username / password) */
+entry {
+    background-image: none;
+    background-color: rgba(12, 28, 46, 0.85);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    padding: 6px 10px;
+    caret-color: #33ccff;
+    outline: none;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+entry:focus-within,
+entry:focus {
+    background-color: rgba(12, 28, 46, 0.94);
+    border-color: rgba(51, 204, 255, 0.85);
+    box-shadow: 0 0 0 1px rgba(51, 204, 255, 0.35);
+}
+
+entry placeholder {
+    color: rgba(255, 255, 255, 0.50);
+}
+
+/* General buttons */
+button {
+    background-image: none;
+    background-color: rgba(0, 60, 100, 0.78);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 10px;
+    padding: 6px 12px;
+    box-shadow: none;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+button:hover {
+    background-color: rgba(0, 82, 134, 0.90);
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+button:active {
+    background-color: rgba(0, 90, 150, 0.95);
+    border-color: rgba(51, 204, 255, 0.75);
+}
+
+/* Primary login button */
+button.suggested-action {
+    background-color: rgba(0, 90, 150, 0.88);
+    border: 1px solid rgba(51, 204, 255, 0.75);
+    font-weight: 700;
+}
+
+button.suggested-action:hover {
+    background-color: rgba(0, 110, 178, 0.95);
+    border-color: #33ccff;
+}
+
+/* Power / reboot buttons matching Waybar #custom-power */
+button.destructive-action {
+    background-color: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+button.destructive-action:hover {
+    background-color: rgba(218, 68, 83, 0.78);
+    border-color: rgba(255, 255, 255, 0.85);
+}
+
+/* Session & user dropdowns */
+combobox > box > button,
+dropdown > button {
+    background-image: none;
+    background-color: rgba(12, 28, 46, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    color: #ffffff;
+}
+
+combobox > box > button:hover,
+dropdown > button:hover {
+    background-color: rgba(0, 82, 134, 0.86);
+    border-color: rgba(51, 204, 255, 0.65);
+}
+
+popover > contents {
+    background-color: rgba(12, 28, 46, 0.94);
+    border: 1px solid rgba(51, 204, 255, 0.55);
+    border-radius: 12px;
+    color: #ffffff;
+    padding: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+popover row,
+popover modelbutton {
+    border-radius: 8px;
+    padding: 5px 10px;
+    color: #ffffff;
+}
+
+popover row:hover,
+popover modelbutton:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+popover row:selected {
+    background-color: rgba(0, 90, 150, 0.87);
+    color: #ffffff;
+}
+
+/* Error / status messages */
+label.error {
+    color: #ff828c;
+}

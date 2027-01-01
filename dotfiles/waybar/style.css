@@ -1,0 +1,146 @@
+* {
+    min-height: 0;
+    border: none;
+}
+
+window#waybar {
+    background-color: transparent;
+    color: #ffffff;
+}
+
+tooltip {
+    background-color: rgba(12, 28, 46, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    color: #ffffff;
+}
+
+tooltip label {
+    padding: 4px 6px;
+}
+
+/* Shared ocean-blue glass pill style */
+#custom-power,
+#clock.date,
+#clock.time,
+#workspaces,
+#window,
+#bluetooth,
+#network,
+#battery,
+#memory,
+#cpu {
+    background-color: rgba(0, 60, 100, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 14px;
+    color: #ffffff;
+    padding: 4px 14px;
+    margin: 0 3px;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+/* Power button */
+#custom-power {
+    background-color: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 12px;
+    padding: 2px 12px;
+    margin-left: 0;
+    margin-right: 6px;
+    font-size: 16px;
+}
+
+#custom-power:hover {
+    background-color: rgba(218, 68, 83, 0.78);
+    border-color: rgba(255, 255, 255, 0.85);
+}
+
+/* Joined date | time pill */
+#clock.date {
+    border-radius: 14px 0 0 14px;
+    border-right: 0.6px solid #fff;
+    padding: 4px 8px 4px 15px;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+#clock.time {
+    border-radius: 0 14px 14px 0;
+    border-left: none;
+    padding: 4px 15px 4px 8px;
+    margin-left: 0;
+    margin-right: 6px;
+}
+
+/* Frosted glass workspaces aligned cleanly with pills */
+#workspaces {
+    background-color: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 10px;
+    padding: 3px 2px;
+}
+
+#workspaces button {
+    border-radius: 7px;
+    min-width: 0;
+    min-height: 0;
+    padding: 1px 6px;
+    margin: 0 2px;
+    color: rgba(255, 255, 255, 0.85);
+    background-color: rgba(0, 0, 0, 0.25);
+    border: 1px solid transparent;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+#workspaces button:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+#workspaces button.active {
+    background-color: rgba(0, 60, 100, 0.90);
+    border-color: rgba(51, 204, 255, 0.75);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Hide empty center window pill */
+window#waybar.empty #window {
+    background-color: transparent;
+    border-color: transparent;
+    padding: 0;
+}
+
+/* Interactive right-side pucks */
+#bluetooth:hover,
+#network:hover {
+    background-color: rgba(0, 82, 134, 0.86);
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+#bluetooth.disabled,
+#bluetooth.off,
+#network.disconnected {
+    background-color: rgba(0, 0, 0, 0.32);
+    color: rgba(255, 255, 255, 0.60);
+}
+
+#bluetooth.connected {
+    border-color: rgba(51, 204, 255, 0.65);
+}
+
+/* Battery state accents */
+#battery.charging,
+#battery.plugged {
+    border-color: #3bd98d;
+}
+
+#battery.warning:not(.charging) {
+    background-color: rgba(180, 115, 0, 0.80);
+    border-color: rgba(255, 210, 90, 0.80);
+}
+
+#battery.critical:not(.charging) {
+    background-color: rgba(190, 42, 56, 0.88);
+    border-color: rgba(255, 130, 140, 0.90);
+}
