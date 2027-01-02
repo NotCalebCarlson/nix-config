@@ -1,0 +1,61 @@
+/* Ocean-blue glass theme matching Waybar, Fuzzel & ReGreet */
+
+* {
+    background-image: none;
+    box-shadow: none;
+}
+
+window {
+    background-color: rgba(6, 19, 33, 0.72);
+}
+
+button {
+    color: #ffffff;
+    background-color: rgba(0, 60, 100, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    background-repeat: no-repeat;
+    background-position: center 42%;
+    background-size: 18%;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 150ms ease, border-color 150ms ease;
+    padding: 0px;
+}
+
+button:focus,
+button:active,
+button:hover {
+    background-color: rgba(0, 82, 134, 0.88);
+    border-color: rgba(51, 204, 255, 0.85);
+    box-shadow: 0 0 24px rgba(51, 204, 255, 0.25);
+    outline-style: none;
+}
+
+#shutdown:focus,
+#shutdown:active,
+#shutdown:hover {
+    background-color: rgba(218, 68, 83, 0.78);
+    border-color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 24px rgba(218, 68, 83, 0.30);
+}
+
+#lock {
+    background-image: image(url("/etc/xdg/wlogout/icons/lock.png"));
+}
+
+#logout {
+    background-image: image(url("/etc/xdg/wlogout/icons/logout.png"));
+}
+
+#suspend {
+    background-image: image(url("/etc/xdg/wlogout/icons/suspend.png"));
+}
+
+#reboot {
+    background-image: image(url("/etc/xdg/wlogout/icons/reboot.png"));
+}
+
+#shutdown {
+    background-image: image(url("/etc/xdg/wlogout/icons/shutdown.png"));
+}

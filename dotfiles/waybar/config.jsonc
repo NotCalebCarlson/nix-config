@@ -96,6 +96,6 @@
     "custom/power": {
         "format": "⏻",
         "tooltip": false,
-        "on-click": "waybar-power-menu"
+        "on-click": "wlogout -p layer-shell -b 5 -c 14 -L 500 -R 500 -T 510 -B 510 -n"
     }
 }

@@ -1,9 +1,4 @@
 { config, pkgs, ... }:
-let
-  waybarPowerMenu = pkgs.writeShellScriptBin "waybar-power-menu" (
-    builtins.readFile ../dotfiles/waybar/power-menu.sh
-  );
-in
 {
   services.xserver = {
     enable = true;
@@ -27,6 +22,10 @@ in
       name = "breeze_cursors";
     };
     settings = {
+      background = {
+        path = "${../dotfiles/hypr/wallpaper.png}";
+        fit = "Cover";
+      };
       GTK = {
         application_prefer_dark_theme = true;
       };
@@ -104,8 +103,7 @@ in
     playerctl
     networkmanagerapplet
     pavucontrol
-    yad
-    waybarPowerMenu
+    wlogout
 
     # KDE applications & thumbnailers
     kdePackages.dolphin
@@ -136,9 +134,14 @@ in
     "xdg/waybar/config.jsonc".source = ../dotfiles/waybar/config.jsonc;
     "xdg/waybar/style.css".source = ../dotfiles/waybar/style.css;
     "xdg/fuzzel/fuzzel.ini".source = ../dotfiles/fuzzel/fuzzel.ini;
+    "xdg/wlogout/layout".source = ../dotfiles/wlogout/layout;
+    "xdg/wlogout/style.css".source = ../dotfiles/wlogout/style.css;
+    "xdg/wlogout/icons".source = "${pkgs.wlogout}/share/wlogout/icons";
     "xdg/hypr/hyprland.lua".source = ../dotfiles/hypr/hyprland.lua;
     "xdg/hypr/hypridle.conf".source = ../dotfiles/hypr/hypridle.conf;
     "xdg/hypr/hyprlock.conf".source = ../dotfiles/hypr/hyprlock.conf;
+    "xdg/hypr/hyprpaper.conf".source = ../dotfiles/hypr/hyprpaper.conf;
+    "xdg/hypr/wallpaper.png".source = ../dotfiles/hypr/wallpaper.png;
     "xdg/menus/applications.menu".source = ../dotfiles/menus/applications.menu;
   };
 
@@ -147,11 +150,16 @@ in
     "L+ %h/.config/hypr/hyprland.lua - - - - /etc/xdg/hypr/hyprland.lua"
     "L+ %h/.config/hypr/hypridle.conf - - - - /etc/xdg/hypr/hypridle.conf"
     "L+ %h/.config/hypr/hyprlock.conf - - - - /etc/xdg/hypr/hyprlock.conf"
+    "L+ %h/.config/hypr/hyprpaper.conf - - - - /etc/xdg/hypr/hyprpaper.conf"
+    "L+ %h/.config/hypr/wallpaper.png - - - - /etc/xdg/hypr/wallpaper.png"
     "d %h/.config/waybar 0755 - - -"
     "L+ %h/.config/waybar/config.jsonc - - - - /etc/xdg/waybar/config.jsonc"
     "L+ %h/.config/waybar/style.css - - - - /etc/xdg/waybar/style.css"
     "d %h/.config/fuzzel 0755 - - -"
     "L+ %h/.config/fuzzel/fuzzel.ini - - - - /etc/xdg/fuzzel/fuzzel.ini"
+    "d %h/.config/wlogout 0755 - - -"
+    "L+ %h/.config/wlogout/layout - - - - /etc/xdg/wlogout/layout"
+    "L+ %h/.config/wlogout/style.css - - - - /etc/xdg/wlogout/style.css"
     "d %h/.config/menus 0755 - - -"
     "L+ %h/.config/menus/applications.menu - - - - /etc/xdg/menus/applications.menu"
   ];
