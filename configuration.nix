@@ -7,6 +7,7 @@
     ./system-config/bluetooth.nix
     ./system-config/boot.nix
     ./system-config/network.nix
+    ./system-config/odysseus.nix
     ./system-config/printing.nix
     ./system-config/system-ui.nix
     ./system-config/time.nix

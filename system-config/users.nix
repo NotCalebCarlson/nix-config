@@ -27,7 +27,7 @@
     users.users.${config.mySystem.username} = {
       isNormalUser = true;
       description = config.mySystem.userDescription;
-      extraGroups = [ "networkmanager" "wheel" "dialout" "tty" "shared" "libvirtd" ];
+      extraGroups = [ "networkmanager" "wheel" "dialout" "tty" "shared" "libvirtd" "docker" ];
     };
   };
 }
