@@ -9,6 +9,6 @@
     userDescription = "Caleb Carlson";
   };
 
-  networking.hostName = "nixos";
+  networking.hostName = "nix";
   system.stateVersion = "26.05";
 }
