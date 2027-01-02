@@ -143,6 +143,7 @@
     "xdg/hypr/hyprpaper.conf".source = ../dotfiles/hypr/hyprpaper.conf;
     "xdg/hypr/wallpaper.png".source = ../dotfiles/hypr/wallpaper.png;
     "xdg/menus/applications.menu".source = ../dotfiles/menus/applications.menu;
+    "xdg/kdeglobals".source = ../dotfiles/kde/kdeglobals;
   };
 
   systemd.user.tmpfiles.users.${config.mySystem.username}.rules = [
@@ -162,6 +163,7 @@
     "L+ %h/.config/wlogout/style.css - - - - /etc/xdg/wlogout/style.css"
     "d %h/.config/menus 0755 - - -"
     "L+ %h/.config/menus/applications.menu - - - - /etc/xdg/menus/applications.menu"
+    "L+ %h/.config/kdeglobals - - - - /etc/xdg/kdeglobals"
   ];
 
   # Icon fonts for waybar glyphs (battery, wifi, memory, etc.)
